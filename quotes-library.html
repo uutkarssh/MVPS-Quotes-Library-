@@ -1,0 +1,503 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Manvasa Vidya Public School — Quotes Library</title>
+<style>
+  @font-face { font-family: 'Space Grotesk'; font-weight: 300; src: url('SpaceGrotesk-Light.ttf'); }
+  @font-face { font-family: 'Space Grotesk'; font-weight: 400; src: url('SpaceGrotesk-Regular.ttf'); }
+  @font-face { font-family: 'Space Grotesk'; font-weight: 500; src: url('SpaceGrotesk-Medium.ttf'); }
+  @font-face { font-family: 'Space Grotesk'; font-weight: 600; src: url('SpaceGrotesk-SemiBold.ttf'); }
+  @font-face { font-family: 'Space Grotesk'; font-weight: 700; src: url('SpaceGrotesk-Bold.ttf'); }
+
+  *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+
+  :root {
+    --bg: #ffffff;
+    --surface: #f8f9fa;
+    --border: #e8eaed;
+    --text-primary: #202124;
+    --text-secondary: #5f6368;
+    --text-muted: #9aa0a6;
+    --blue: #1a73e8;
+    --red: #ea4335;
+    --yellow: #fbbc04;
+    --green: #34a853;
+    --accent-orange: #fa7b17;
+    --radius: 12px;
+  }
+
+  html { scroll-behavior: smooth; }
+
+  body {
+    font-family: 'Space Grotesk', sans-serif;
+    background: var(--bg);
+    color: var(--text-primary);
+    min-height: 100vh;
+    -webkit-font-smoothing: antialiased;
+  }
+
+  /* ── HEADER ── */
+  header {
+    position: sticky; top: 0; z-index: 100;
+    background: rgba(255,255,255,0.92);
+    backdrop-filter: blur(12px);
+    border-bottom: 1px solid var(--border);
+    padding: 0 24px;
+    height: 64px;
+    display: flex; align-items: center; justify-content: space-between;
+    animation: slideDown 0.5s ease both;
+  }
+  @keyframes slideDown { from { transform: translateY(-100%); opacity: 0; } to { transform: translateY(0); opacity: 1; } }
+
+  .logo {
+    display: flex; align-items: center; gap: 10px;
+    text-decoration: none; color: inherit;
+  }
+  .logo-dots {
+    display: grid; grid-template-columns: 1fr 1fr; gap: 3px; width: 20px;
+  }
+  .logo-dots span {
+    width: 8px; height: 8px; border-radius: 50%;
+  }
+  .logo-dots span:nth-child(1) { background: var(--blue); }
+  .logo-dots span:nth-child(2) { background: var(--red); }
+  .logo-dots span:nth-child(3) { background: var(--yellow); }
+  .logo-dots span:nth-child(4) { background: var(--green); }
+
+  .logo-text { font-size: 14px; font-weight: 600; color: var(--text-primary); line-height: 1.2; }
+  .logo-sub { font-size: 11px; font-weight: 400; color: var(--text-secondary); }
+
+  .header-right { display: flex; gap: 8px; }
+  .pill {
+    font-family: 'Space Grotesk', sans-serif;
+    font-size: 13px; font-weight: 500;
+    padding: 6px 14px; border-radius: 20px;
+    border: 1px solid var(--border);
+    background: var(--surface);
+    color: var(--text-secondary);
+    cursor: pointer;
+    transition: all 0.15s;
+  }
+  .pill:hover, .pill.active {
+    background: var(--blue); color: #fff; border-color: var(--blue);
+  }
+
+  /* ── HERO ── */
+  .hero {
+    text-align: center;
+    padding: 72px 24px 48px;
+    animation: fadeUp 0.7s 0.2s ease both;
+  }
+  @keyframes fadeUp { from { opacity: 0; transform: translateY(24px); } to { opacity: 1; transform: translateY(0); } }
+
+  .hero-eyebrow {
+    font-size: 12px; font-weight: 500; letter-spacing: 0.1em;
+    text-transform: uppercase; color: var(--text-muted);
+    margin-bottom: 16px;
+  }
+  .hero-title {
+    font-size: clamp(28px, 5vw, 48px);
+    font-weight: 700; line-height: 1.15;
+    color: var(--text-primary);
+    margin-bottom: 12px;
+  }
+  .hero-title .g-b { color: var(--blue); }
+  .hero-title .g-r { color: var(--red); }
+  .hero-title .g-y { color: var(--yellow); }
+  .hero-title .g-g { color: var(--green); }
+
+  .hero-sub { font-size: 16px; font-weight: 400; color: var(--text-secondary); max-width: 520px; margin: 0 auto 32px; line-height: 1.6; }
+
+  .search-bar {
+    display: flex; align-items: center; gap: 12px;
+    max-width: 560px; margin: 0 auto;
+    background: var(--bg);
+    border: 1px solid var(--border);
+    border-radius: 28px;
+    padding: 10px 20px;
+    box-shadow: 0 2px 8px rgba(0,0,0,0.06);
+    transition: box-shadow 0.2s;
+  }
+  .search-bar:focus-within { box-shadow: 0 4px 20px rgba(26,115,232,0.18); border-color: var(--blue); }
+  .search-icon { color: var(--text-muted); flex-shrink: 0; }
+  .search-bar input {
+    flex: 1; border: none; outline: none;
+    font-family: 'Space Grotesk', sans-serif;
+    font-size: 15px; font-weight: 400;
+    color: var(--text-primary); background: transparent;
+  }
+  .search-bar input::placeholder { color: var(--text-muted); }
+
+  /* ── STATS ── */
+  .stats {
+    display: flex; justify-content: center; gap: 32px;
+    padding: 0 24px 48px;
+    animation: fadeUp 0.7s 0.35s ease both;
+  }
+  .stat { text-align: center; }
+  .stat-num { font-size: 24px; font-weight: 700; color: var(--text-primary); }
+  .stat-label { font-size: 12px; color: var(--text-muted); margin-top: 2px; }
+
+  /* ── FILTER BAR ── */
+  .filter-bar {
+    display: flex; gap: 8px; overflow-x: auto; padding: 0 24px 32px;
+    scrollbar-width: none;
+    animation: fadeUp 0.7s 0.4s ease both;
+  }
+  .filter-bar::-webkit-scrollbar { display: none; }
+  .filter-chip {
+    flex-shrink: 0;
+    font-family: 'Space Grotesk', sans-serif;
+    font-size: 13px; font-weight: 500;
+    padding: 7px 16px; border-radius: 20px;
+    border: 1px solid var(--border);
+    background: var(--bg);
+    color: var(--text-secondary);
+    cursor: pointer;
+    transition: all 0.15s;
+    white-space: nowrap;
+  }
+  .filter-chip:hover { border-color: var(--blue); color: var(--blue); }
+  .filter-chip.active { background: var(--blue); color: #fff; border-color: var(--blue); }
+
+  /* ── GRID ── */
+  .grid-wrap { max-width: 1200px; margin: 0 auto; padding: 0 24px 80px; }
+
+  .section { margin-bottom: 56px; }
+  .section-label {
+    font-size: 11px; font-weight: 600; letter-spacing: 0.12em;
+    text-transform: uppercase; color: var(--text-muted);
+    margin-bottom: 20px;
+    display: flex; align-items: center; gap: 10px;
+  }
+  .section-label::after {
+    content: ''; flex: 1; height: 1px; background: var(--border);
+  }
+  .section-dot { width: 8px; height: 8px; border-radius: 50%; flex-shrink: 0; }
+
+  .cards-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fill, minmax(280px, 1fr));
+    gap: 16px;
+  }
+
+  /* ── CARD ── */
+  .card {
+    background: var(--bg);
+    border: 1px solid var(--border);
+    border-radius: var(--radius);
+    padding: 24px;
+    cursor: pointer;
+    transition: transform 0.18s ease, box-shadow 0.18s ease, border-color 0.18s ease;
+    position: relative; overflow: hidden;
+    animation: cardIn 0.5s ease both;
+  }
+  .card:hover {
+    transform: translateY(-3px);
+    box-shadow: 0 8px 28px rgba(0,0,0,0.09);
+    border-color: transparent;
+  }
+  .card::before {
+    content: ''; position: absolute; inset: 0;
+    background: linear-gradient(135deg, transparent 80%, rgba(0,0,0,0.02));
+    pointer-events: none;
+  }
+  @keyframes cardIn { from { opacity: 0; transform: translateY(12px); } to { opacity: 1; transform: translateY(0); } }
+
+  .card-accent {
+    height: 3px; border-radius: 2px;
+    margin-bottom: 18px;
+    width: 32px;
+  }
+  .card-body {
+    font-size: 15px; font-weight: 600; line-height: 1.55;
+    color: var(--text-primary); margin-bottom: 16px;
+  }
+  .card-body .highlight {
+    display: inline;
+    border-bottom: 2px solid currentColor;
+    padding-bottom: 1px;
+  }
+  .card-footer {
+    display: flex; align-items: center; justify-content: space-between;
+  }
+  .card-tag {
+    font-size: 11px; font-weight: 500; letter-spacing: 0.06em;
+    text-transform: uppercase; color: var(--text-muted);
+  }
+  .card-copy {
+    width: 28px; height: 28px; border-radius: 8px;
+    border: 1px solid var(--border); background: var(--surface);
+    display: flex; align-items: center; justify-content: center;
+    cursor: pointer; transition: all 0.15s; color: var(--text-muted);
+  }
+  .card-copy:hover { background: var(--blue); border-color: var(--blue); color: #fff; }
+
+  /* dark card variant */
+  .card.dark {
+    background: var(--text-primary); border-color: #333;
+  }
+  .card.dark .card-body { color: #fff; }
+  .card.dark .card-tag { color: #888; }
+  .card.dark .card-copy { background: #333; border-color: #444; color: #888; }
+  .card.dark .card-copy:hover { background: var(--blue); border-color: var(--blue); color: #fff; }
+  .card.dark::before { background: linear-gradient(135deg, transparent 80%, rgba(255,255,255,0.03)); }
+
+  /* ── TOAST ── */
+  .toast {
+    position: fixed; bottom: 24px; left: 50%; transform: translateX(-50%) translateY(60px);
+    background: var(--text-primary); color: #fff;
+    font-family: 'Space Grotesk', sans-serif; font-size: 13px; font-weight: 500;
+    padding: 10px 20px; border-radius: 24px;
+    opacity: 0; pointer-events: none;
+    transition: all 0.3s ease;
+    z-index: 999;
+    white-space: nowrap;
+  }
+  .toast.show { opacity: 1; transform: translateX(-50%) translateY(0); }
+
+  /* ── FOOTER ── */
+  footer {
+    border-top: 1px solid var(--border);
+    padding: 20px 24px;
+    text-align: center;
+    font-size: 13px; color: var(--text-muted);
+    font-weight: 400;
+  }
+  footer strong { color: var(--text-secondary); font-weight: 600; }
+
+  @media (max-width: 600px) {
+    .stats { gap: 20px; }
+    .cards-grid { grid-template-columns: 1fr; }
+    .hero { padding: 48px 16px 32px; }
+  }
+
+  /* no-result */
+  .no-result { text-align: center; padding: 60px 0; color: var(--text-muted); font-size: 15px; display: none; }
+</style>
+</head>
+<body>
+
+<!-- HEADER -->
+<header>
+  <a class="logo" href="#">
+    <div class="logo-dots">
+      <span></span><span></span><span></span><span></span>
+    </div>
+    <div>
+      <div class="logo-text">Manvasa Vidya</div>
+      <div class="logo-sub">Public School</div>
+    </div>
+  </a>
+  <div class="header-right">
+    <button class="pill active" onclick="scrollToTop()">Quotes</button>
+  </div>
+</header>
+
+<!-- HERO -->
+<div class="hero">
+  <div class="hero-eyebrow">Manvasa Vidya Public School</div>
+  <h1 class="hero-title">
+    <span class="g-b">Quotes</span> <span class="g-r">that</span> <span class="g-y">move</span> <span class="g-g">you</span><br>forward.
+  </h1>
+  <p class="hero-sub">A curated library of motivational quotes for students on confidence, courage, and achieving goals.</p>
+  <div class="search-bar">
+    <svg class="search-icon" width="18" height="18" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2">
+      <circle cx="11" cy="11" r="8"/><path d="M21 21l-4.35-4.35"/>
+    </svg>
+    <input type="text" id="searchInput" placeholder="Search quotes…" oninput="filterQuotes()" />
+  </div>
+</div>
+
+<!-- STATS -->
+<div class="stats">
+  <div class="stat"><div class="stat-num" id="totalCount">55</div><div class="stat-label">Total Quotes</div></div>
+  <div class="stat"><div class="stat-num">5</div><div class="stat-label">Categories</div></div>
+  <div class="stat"><div class="stat-num">∞</div><div class="stat-label">Inspiration</div></div>
+</div>
+
+<!-- FILTER CHIPS -->
+<div class="filter-bar" id="filterBar">
+  <button class="filter-chip active" onclick="filterCategory('all', this)">All</button>
+  <button class="filter-chip" onclick="filterCategory('motivation', this)">Motivation</button>
+  <button class="filter-chip" onclick="filterCategory('confidence', this)">Confidence</button>
+  <button class="filter-chip" onclick="filterCategory('courage', this)">Courage</button>
+  <button class="filter-chip" onclick="filterCategory('growth', this)">Growth</button>
+  <button class="filter-chip" onclick="filterCategory('focus', this)">Focus</button>
+</div>
+
+<!-- GRID -->
+<div class="grid-wrap" id="gridWrap">
+  <div class="no-result" id="noResult">No quotes found. Try a different search.</div>
+</div>
+
+<!-- TOAST -->
+<div class="toast" id="toast">Copied to clipboard ✓</div>
+
+<!-- FOOTER -->
+<footer>
+  <strong>Manvasa Vidya Public School</strong> — Quotes Library &nbsp;·&nbsp; Empowering students since day one.
+</footer>
+
+<script>
+const quotes = [
+  // MOTIVATION
+  { text: "Don't spend another year doing the same thing. Change starts now.", highlight: "Change starts now", tag: "motivation", dark: true },
+  { text: "The secret of getting ahead is getting started. Take that first step today.", highlight: "getting started", tag: "motivation" },
+  { text: "You don't have to be great to start, but you have to start to be great.", highlight: "start to be great", tag: "motivation" },
+  { text: "Hard work beats talent when talent doesn't work hard.", highlight: "Hard work beats talent", tag: "motivation", dark: true },
+  { text: "Every expert was once a beginner. Every pro was once an amateur.", highlight: "Every expert", tag: "motivation" },
+  { text: "Your future is created by what you do today, not tomorrow.", highlight: "what you do today", tag: "motivation" },
+  { text: "Small daily improvements over time lead to stunning results.", highlight: "stunning results", tag: "motivation" },
+  { text: "Don't watch the clock; do what it does. Keep going.", highlight: "Keep going", tag: "motivation", dark: true },
+  { text: "Opportunities don't happen. You create them.", highlight: "You create them", tag: "motivation" },
+  { text: "Success is not final, failure is not fatal: it is the courage to continue that counts.", highlight: "courage to continue", tag: "motivation" },
+  { text: "Push yourself, because no one else is going to do it for you.", highlight: "Push yourself", tag: "motivation", dark: true },
+  // CONFIDENCE
+  { text: "Believe you can and you're halfway there.", highlight: "Believe you can", tag: "confidence" },
+  { text: "You are more capable than you think. The only limit is the one you set yourself.", highlight: "more capable", tag: "confidence", dark: true },
+  { text: "Confidence is not 'they will like me'. It is 'I'll be fine if they don't'.", highlight: "I'll be fine", tag: "confidence" },
+  { text: "Your voice matters. Your ideas matter. Speak up.", highlight: "Speak up", tag: "confidence" },
+  { text: "Walk into the room like you own your potential.", highlight: "own your potential", tag: "confidence", dark: true },
+  { text: "Doubt kills more dreams than failure ever will.", highlight: "Doubt kills", tag: "confidence" },
+  { text: "You were not made to shrink. You were made to grow, to lead, to shine.", highlight: "made to grow", tag: "confidence" },
+  { text: "The most powerful words you can say to yourself: I am enough.", highlight: "I am enough", tag: "confidence", dark: true },
+  { text: "Trust the work you've put in. Confidence is just preparation meeting the moment.", highlight: "preparation meeting the moment", tag: "confidence" },
+  { text: "Stop asking for permission to be great.", highlight: "permission to be great", tag: "confidence" },
+  // COURAGE
+  { text: "Courage is not the absence of fear. It is taking action in spite of it.", highlight: "in spite of it", tag: "courage", dark: true },
+  { text: "The biggest risk is never taking one.", highlight: "never taking one", tag: "courage" },
+  { text: "Do one thing every day that scares you. That's where growth lives.", highlight: "where growth lives", tag: "courage" },
+  { text: "Raise your hand. Answer the question. Be wrong sometimes. That's how you learn.", highlight: "That's how you learn", tag: "courage" },
+  { text: "It takes courage to dream big. It takes more to chase those dreams.", highlight: "chase those dreams", tag: "courage", dark: true },
+  { text: "Be brave enough to be bad at something new.", highlight: "bad at something new", tag: "courage" },
+  { text: "Staying silent is comfortable. Speaking up is powerful.", highlight: "Speaking up is powerful", tag: "courage" },
+  { text: "You'll regret the chances you didn't take far more than the ones you did.", highlight: "chances you didn't take", tag: "courage", dark: true },
+  { text: "A smooth sea never made a skilled sailor. Embrace the storm.", highlight: "Embrace the storm", tag: "courage" },
+  { text: "Bravery is choosing to move forward when every part of you wants to stop.", highlight: "choosing to move forward", tag: "courage" },
+  // GROWTH
+  { text: "Mistakes are meant to guide you, not to define you.", highlight: "guide you", tag: "growth" },
+  { text: "Focus on improving, not proving. Progress beats performance.", highlight: "Focus on improving", tag: "growth", dark: true },
+  { text: "Every time you study hard, you're investing in the person you'll become.", highlight: "person you'll become", tag: "growth" },
+  { text: "A year from now you'll wish you had started today.", highlight: "wish you had started", tag: "growth" },
+  { text: "Don't compare your chapter one to someone else's chapter ten.", highlight: "chapter one", tag: "growth", dark: true },
+  { text: "Grow through what you go through. Pain is just progress in disguise.", highlight: "progress in disguise", tag: "growth" },
+  { text: "The student who never makes mistakes never learns anything new.", highlight: "never learns", tag: "growth" },
+  { text: "Your grades don't define you. Your hunger to keep learning does.", highlight: "hunger to keep learning", tag: "growth", dark: true },
+  { text: "You're not behind. You're on your own path. Keep walking.", highlight: "on your own path", tag: "growth" },
+  { text: "Discomfort is the price of admission for a meaningful life.", highlight: "price of admission", tag: "growth" },
+  { text: "Every lesson you learn is a brick in the house you're building.", highlight: "brick in the house", tag: "growth", dark: true },
+  // FOCUS
+  { text: "One focused hour is worth more than three distracted ones.", highlight: "One focused hour", tag: "focus" },
+  { text: "Win the morning. Win the day. Win your future.", highlight: "Win your future", tag: "focus", dark: true },
+  { text: "Stop scrolling. Start doing. The goal doesn't move on its own.", highlight: "Stop scrolling", tag: "focus" },
+  { text: "Discipline is choosing between what you want now and what you want most.", highlight: "what you want most", tag: "focus" },
+  { text: "Your phone will be there after the exam. Your future won't wait.", highlight: "Your future won't wait", tag: "focus", dark: true },
+  { text: "The person who wakes up with purpose is unstoppable.", highlight: "wakes up with purpose", tag: "focus" },
+  { text: "Block out the noise. Block out the doubters. Get to work.", highlight: "Get to work", tag: "focus", dark: true },
+  { text: "Set a goal so big that it scares you. Then build the plan that makes it possible.", highlight: "build the plan", tag: "focus" },
+  { text: "Progress requires sacrifice. Decide what you're willing to give.", highlight: "Decide what you're willing", tag: "focus" },
+  { text: "Consistency is the compound interest of effort.", highlight: "compound interest of effort", tag: "focus", dark: true },
+  { text: "Great students aren't born. They're built, one study session at a time.", highlight: "one study session at a time", tag: "focus" },
+  { text: "Silence your excuses. Amplify your actions.", highlight: "Amplify your actions", tag: "focus", dark: true },
+  { text: "You have exactly the same number of hours in a day as every person you admire.", highlight: "same number of hours", tag: "focus" },
+];
+
+const colors = { motivation: '#1a73e8', confidence: '#ea4335', courage: '#fa7b17', growth: '#34a853', focus: '#fbbc04' };
+const colorsDark = { motivation: '#4da3ff', confidence: '#ff6b5b', courage: '#ffaa5c', growth: '#57d97c', focus: '#ffe066' };
+
+let activeCategory = 'all';
+
+function buildCards(list) {
+  const wrap = document.getElementById('gridWrap');
+  const noResult = document.getElementById('noResult');
+  const sections = { motivation: [], confidence: [], courage: [], growth: [], focus: [] };
+
+  list.forEach(q => sections[q.tag].push(q));
+
+  const sectionNames = { motivation: 'Motivation', confidence: 'Confidence', courage: 'Courage', growth: 'Growth', focus: 'Focus' };
+
+  let html = '<div class="no-result" id="noResult" style="display:none">No quotes found.</div>';
+  let total = 0;
+
+  Object.entries(sections).forEach(([key, qs], idx) => {
+    if (!qs.length) return;
+    total += qs.length;
+    const dotColor = colors[key];
+    html += `
+      <div class="section" data-section="${key}">
+        <div class="section-label">
+          <span class="section-dot" style="background:${dotColor}"></span>
+          ${sectionNames[key]}
+        </div>
+        <div class="cards-grid">
+          ${qs.map((q, i) => cardHTML(q, i * 0.04)).join('')}
+        </div>
+      </div>`;
+  });
+
+  if (!total) {
+    wrap.innerHTML = '<div class="no-result" style="display:block">No quotes found. Try a different search.</div>';
+    return;
+  }
+  wrap.innerHTML = html;
+  document.getElementById('totalCount').textContent = total;
+}
+
+function cardHTML(q, delay) {
+  const isDark = q.dark;
+  const accent = isDark ? colorsDark[q.tag] : colors[q.tag];
+  const bodyText = q.highlight
+    ? q.text.replace(q.highlight, `<span class="highlight" style="border-color:${accent}">${q.highlight}</span>`)
+    : q.text;
+  return `
+    <div class="card${isDark ? ' dark' : ''}" style="animation-delay:${delay}s">
+      <div class="card-accent" style="background:${accent}"></div>
+      <div class="card-body">${bodyText}</div>
+      <div class="card-footer">
+        <span class="card-tag">${q.tag}</span>
+        <button class="card-copy" onclick="copyQuote(this, '${q.text.replace(/'/g,"\\'")}')">
+          <svg width="13" height="13" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2">
+            <rect x="9" y="9" width="13" height="13" rx="2"/><path d="M5 15H4a2 2 0 01-2-2V4a2 2 0 012-2h9a2 2 0 012 2v1"/>
+          </svg>
+        </button>
+      </div>
+    </div>`;
+}
+
+function copyQuote(btn, text) {
+  navigator.clipboard.writeText(text).then(() => showToast());
+}
+
+function showToast() {
+  const t = document.getElementById('toast');
+  t.classList.add('show');
+  setTimeout(() => t.classList.remove('show'), 2000);
+}
+
+function filterCategory(cat, el) {
+  activeCategory = cat;
+  document.querySelectorAll('.filter-chip').forEach(c => c.classList.remove('active'));
+  el.classList.add('active');
+  applyFilters();
+}
+
+function filterQuotes() { applyFilters(); }
+
+function applyFilters() {
+  const search = document.getElementById('searchInput').value.toLowerCase();
+  let list = quotes;
+  if (activeCategory !== 'all') list = list.filter(q => q.tag === activeCategory);
+  if (search) list = list.filter(q => q.text.toLowerCase().includes(search));
+  buildCards(list);
+}
+
+function scrollToTop() { window.scrollTo({ top: 0, behavior: 'smooth' }); }
+
+// Init
+buildCards(quotes);
+</script>
+</body>
+</html>
